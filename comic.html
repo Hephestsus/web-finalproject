@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Comic Details</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Comic Details</h1>
+</header>
+
+<main>
+    <div id="singleComic"></div>
+    <br>
+    <a href="index.html">← Back to main page</a>
+</main>
+
+<script>
+$(document).ready(function () {
+    const params = new URLSearchParams(window.location.search);
+    const comicNum = params.get('num');
+
+    if (comicNum) {
+        $.getJSON(`https://api.allorigins.win/raw?url=https://xkcd.com/${comicNum}/info.0.json`, function (data) {
+            $('#singleComic').html(`
+                <div class="comic">
+                    <h2>${data.title}</h2>
+                    <img src="${data.img}" alt="${data.alt}">
+                    <p>${data.alt}</p>
+                </div>
+            `);
+        });
+    } else {
+        $('#singleComic').html('<p>No comic selected</p>');
+    }
+});
+</script>
+
+</body>
+</html>
